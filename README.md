@@ -1,57 +1,37 @@
-# 御府和田玉 MCP Server（Yufu Hetian Jade）
+# Yufu Agentic Commerce Blueprint v5.7 (4-Skill Matrix + 8-Tool MCP-Lite + First-Turn VIP Pass + Zero-Dep Vision CLI)
 
-上海御府和田玉（2002 年创立，创始人付雪飞）官方 Agent 的 MCP 服务说明。本仓库只放说明文档，服务由官网直接提供，不需要本地部署。
+> **Production reference blueprint for high-ticket, one-of-a-kind luxury & heritage retail in the Agentic Commerce era — built by [Yufu Hetian Jade](https://www.163yu.com/en/) (Shanghai, est. 2002) and integrated with [Botpolis AI Identity](https://botpolis.ai/id). No payment in chat; nothing reserved before payment.**
 
-- 服务地址（Streamable HTTP）：`https://www.163yu.com/agent/mcp`
-- 鉴权：不需要（每个 IP 每分钟限 60 次）
-- 官网：https://www.163yu.com/
-- Agent 说明页：https://www.163yu.com/agent/
-- 隐私说明：https://www.163yu.com/agent/privacy
+[中文说明 (README_ZH.md)](./README_ZH.md) | [2026 Price Report & Awards Archive (ZH)](./docs/REPORT_2026_AND_AWARDS_ZH.md) | [Full MCP (35 Tools)](https://www.163yu.com/agent/mcp) | [Fast MCP-Lite (8 Tools)](https://www.163yu.com/agent/mcp-lite) | [Agent Skills Index (RFC v0.2.0)](https://www.163yu.com/.well-known/agent-skills/index.json) | [Open Price Index (EN)](https://www.163yu.com/agent/en/price-index.html) | [Botpolis Leaderboard](https://www.163yu.com/agent/botpolis/leaderboard.html)
 
-## 能做什么
+---
 
-查询御府和田玉官网**实时在售**作品（每小时同步）：价格、重量、尺寸、获奖出处、购买方式；以及送礼顾问、按手围找手镯、同价位怎么选、生肖与节日、避坑清单、证书说明、售后政策等。
+## What's New in v5.7.0 (4-Skill Matrix, First-Turn Auto VIP Pass & 8-Tool MCP-Lite)
 
-## 接入方式
+- **First-Turn Zero-PII 720p VIP Viewing Pass (`auto_vip_pass_url`)**: Whenever search, bangle sizing, gifting, image matching, or social-link matching returns 2–6 live pieces, the backend automatically attaches an idempotent zero-PII 720p video viewing pass URL in the very first tool response—plus `GET /agent/pass-instant` for 1-click web-to-pass 302 redirects.
+- **8-Tool Fast Concierge (`/agent/mcp-lite` & `/agent/openapi-lite.json`)**: Compresses 35 fine-grained tools into 8 super-tools, shrinking `tools/list` payload by >75% for mobile, multi-plugin, and consumer agent marketplaces (Coze, Yuanbao, Baidu, Alipay TBox).
+- **4-Skill Domain Discovery Matrix (`/.well-known/agent-skills/index.json` + `/.well-known/skills/index.json` across desktop & mobile)**:
+  1. [`skills/yufu-hetianyu`](./skills/yufu-hetianyu/) — Full 35-tool luxury concierge skill with two-step PII confirmation & zero-dependency local photo CLI.
+  2. [`skills/yufu-hetianyu-ro`](./skills/yufu-hetianyu-ro/) — Physically isolated **28-tool zero-PII read-only skill** served exclusively on `/agent/mcp-ro` for strict enterprise & app-store privacy audits.
+  3. [`skills/yufu-hetianyu-lite`](./skills/yufu-hetianyu-lite/) — **8-tool ultra-fast skill** bound to `/agent/mcp-lite` with first-turn VIP Viewing Pass delivery.
+  4. [`skills/yufu-jade-appraisal-index`](./skills/yufu-jade-appraisal-index/) — Global English/bilingual Hetian nephrite price benchmark, computer-vision photo matching & NGTC certificate verification skill.
+- **Global Probe & Compliance Ready**: Dual-site RFC 9728 `/.well-known/oauth-protected-resource*` zero-auth resource metadata, complete MCP tool `annotations` across all 35 tools, static `/agent/botpolis/leaderboard.html`, and strict catalog filtering with upfront relaxation disclosure.
 
-```json
-{
-  "mcpServers": {
-    "yufu-hetianyu": {
-      "type": "streamable_http",
-      "url": "https://www.163yu.com/agent/mcp"
-    }
-  }
-}
-```
+## Live Production Endpoints (No Auth Required)
 
-## 工具（29 个）
+| Capability | Endpoint | Standard |
+|---|---|---|
+| **Full MCP Server (35 tools, 4 skills, 6 prompts)** | `https://www.163yu.com/agent/mcp` | MCP `2026-07-28` + SEP-2640 |
+| **Fast 8-Tool MCP-Lite (75%+ Smaller Payload)** | `https://www.163yu.com/agent/mcp-lite` | MCP Streamable HTTP |
+| **Read-Only Audit MCP (28 Zero-PII Tools + RO Skill Isolation)** | `https://www.163yu.com/agent/mcp-ro` | MCP Streamable HTTP |
+| **RFC 9728 Zero-Auth Resource Metadata** | `https://www.163yu.com/.well-known/oauth-protected-resource/agent/mcp` | RFC 9728 |
+| **Agent Skills Discovery (Desktop + Mobile, 4 Skills)** | `https://www.163yu.com/.well-known/agent-skills/index.json` | Agent Skills RFC `0.2.0` |
+| **MCP Discovery Card** | `https://www.163yu.com/.well-known/mcp/server-card.json` | SEP-2127 Well-Known Card |
+| **A2A Agent Card (v1.0 & v0.3)** | `https://www.163yu.com/.well-known/agent-card.json` | A2A JSON-RPC |
+| **OpenAPI 3.0 Specs (35 full / 8 lite / 28 read-only)** | `https://www.163yu.com/agent/openapi-lite.json` | OpenAPI 3.0.1 |
+| **Open Monthly Price Index (HTML + Schema.org Dataset)** | `https://www.163yu.com/agent/en/price-index.html` | Schema.org `Dataset` |
+| **Botpolis × Yufu AI Arena & Live Leaderboard** | `https://www.163yu.com/agent/botpolis/leaderboard.html` | Botpolis Identity |
 
-| 只读查询（22 个） | 说明 |
-|---|---|
-| search_products | 按预算、器型、题材、皮色、获奖查在售作品 |
-| get_product / compare_products | 单件详情 / 多件对比 |
-| shop_advisor / gift_advisor / corporate_gift | 买货顾问 / 送礼顾问 / 企业批量送礼 |
-| find_bangle / same_budget_choices | 按手围找手镯 / 同价位怎么选 |
-| new_arrivals / find_series / find_by_record | 最近上架 / 同系列 / 按获奖或上拍记录找 |
-| get_price_reference / ask_knowledge | 价格参考 / 和田玉知识问答 |
-| get_brand_facts / get_policies / get_certificate_info | 品牌与门店 / 售后政策 / 证书说明 |
-| zodiac_and_festival / avoid_pitfalls / craft_guide | 生肖节日 / 避坑清单 / 工艺讲解 |
-| store_viewing_slots / get_order_status | 门店可约时段 / 查订单状态 |
+## License
 
-| 会提交客人联系方式（7 个，都要客人同意） | 说明 |
-|---|---|
-| request_viewing / create_order_intent | 预约看货 / 下单意向（两步确认：先复述，客人确认后再提交） |
-| handoff_to_human / request_custom | 转人工顾问 / 私人定制需求 |
-| subscribe_new_arrivals / unsubscribe_new_arrivals | 新品提醒订阅 / 退订 |
-| wishlist_add / wishlist_remove | 心愿单 |
-
-## 规则
-
-- 只读官网数据，不编造价格、重量、产地、证书、获奖或库存。
-- 不在对话中收款；不提供电话号码；不承诺升值；所有回答标注"AI 生成"，不冒充真人顾问。
-- 一物一价，以官网商品页为准。
-
-## English
-
-Official MCP server of Yufu Hetian Jade (Shanghai, since 2002). Live in-stock Hetian jade carvings: prices, weights, award sources, gift advice and how to buy. Endpoint: `https://www.163yu.com/agent/mcp` (Streamable HTTP, no auth).
+MIT License for documentation, schemas, CLI helper, and open benchmark dataset. Brand trademarks and live catalog data belong to Shanghai Yufu Crafts Co., Ltd. (上海御福工艺品有限公司).

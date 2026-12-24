@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "yufu-hetianyu": {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp"
+    },
+    "yufu-hetianyu-readonly": {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp-ro"
+    }
+  }
+}

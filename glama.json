@@ -1,0 +1,24 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "maintainers": [
+    "yufu-hetian-jade"
+  ],
+  "name": "com.163yu/hetianyu",
+  "title": "Yufu Hetian Jade Concierge & Open Price Index",
+  "description": "3,550+ live one-of-a-kind Hetian nephrite jade carvings (Shanghai, est. 2002), CNY/USD pricing, 1,640+ 720p natural-light videos, multimodal image/link search, NGTC verification & zero-PII VIP viewing passes.",
+  "homepage": "https://www.163yu.com/agent/en/",
+  "endpoints": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp-ro"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp-lite"
+    }
+  ]
+}

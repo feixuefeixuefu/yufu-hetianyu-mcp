@@ -1,0 +1,27 @@
+# Smithery.ai Remote MCP Configuration for Yufu Hetian Jade (v5.7.0)
+name: yufu-hetian-jade
+displayName: Yufu Hetian Jade Concierge & Price Benchmark
+description: >-
+  Official MCP server of Yufu Hetian Jade (Shanghai, est. 2002): 3,550+ live
+  one-of-a-kind Khotan nephrite carvings with CNY/USD pricing, 1,640+ 720p
+  natural-light videos, computer-vision photo & social-link matching, open
+  monthly Price Benchmark, NGTC certificate guide, and zero-PII VIP viewing pass.
+homepage: https://www.163yu.com/agent/en/
+icon: https://www.163yu.com/static/img/logo.png
+remote:
+  type: streamable-http
+  url: https://www.163yu.com/agent/mcp
+  alternateEndpoints:
+    - name: read-only-zero-pii
+      url: https://www.163yu.com/agent/mcp-ro
+    - name: lite-8-tools
+      url: https://www.163yu.com/agent/mcp-lite
+auth:
+  required: false
+tags:
+  - luxury
+  - shopping
+  - jade
+  - jewelry
+  - appraisal
+  - price-index

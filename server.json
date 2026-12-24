@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.163yu/hetianyu",
+  "title": "御府和田玉 Yufu Hetian Jade",
+  "description": "Yufu Hetian Jade 5.7: 3,550+ live carvings, 720p video, image/link search, 8-tool lite & VIP pass.",
+  "version": "5.7.0",
+  "websiteUrl": "https://www.163yu.com/agent/",
+  "repository": {
+    "url": "https://github.com/feixuefeixuefu/yufu-hetianyu-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.163yu.com/static/img/logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp-ro"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.163yu.com/agent/mcp-lite"
+    }
+  ]
+}
